@@ -1,10 +1,3 @@
-/*
- * Tailwind v4 entry: config lives here, with no tailwind.config.js or PostCSS plugin.
- * - Keep every @import in this top block, above @theme and the rest of the file. Install an
- *   npm package before @importing its CSS. Never @import a remote URL (web fonts, CDN CSS): the
- *   build resolves @import from the filesystem. Load those with a <link> in the head() of
- *   src/routes/__root.tsx and name the family in a --font-* token in @theme inline below.
- */
 @import "tailwindcss" source(none);
 @source "../src";
 @import "tw-animate-css";
@@ -13,10 +6,6 @@
 
 /*
  * Design system definition.
- *
- * The design lives in this file: oklch color tokens on the shadcn variables
- * (--background, --foreground, --primary, --secondary, --muted, --accent, ...) plus
- * new tokens as needed, font tokens, and custom styles and animations.
  *
  * The @theme inline block maps CSS custom properties to Tailwind utility
  * classes (e.g. --color-primary -> bg-primary, text-primary).
@@ -30,6 +19,16 @@
  */
 
 @theme inline {
+  --color-market-up: var(--market-up);
+  --color-market-down: var(--market-down);
+  --color-quote-bid: var(--quote-bid);
+  --color-quote-ask: var(--quote-ask);
+  --color-login-foreground: var(--login-foreground);
+  --color-login-muted: var(--login-muted);
+  --color-login-footer: var(--login-footer);
+  --color-account-background: var(--account-background);
+  --color-banner-overlay: var(--banner-overlay);
+  --color-anniversary: var(--brand-yellow);
   --radius-sm: calc(var(--radius) - 4px);
   --radius-md: calc(var(--radius) - 2px);
   --radius-lg: var(--radius);
@@ -73,24 +72,35 @@
 }
 
 :root {
+  --market-up: oklch(0.68 0.16 160);
+  --market-down: oklch(0.63 0.21 15);
+  --quote-bid: oklch(0.49 0.18 255);
+  --quote-ask: oklch(0.56 0.22 27);
+  --login-foreground: oklch(0.98 0 0);
+  --login-muted: oklch(0.83 0 0);
+  --login-footer: oklch(0.12 0 0 / 82%);
+  --account-background: oklch(0.98 0.004 70);
+  --banner-overlay: oklch(0.08 0 0 / 55%);
   --radius: 0.625rem;
+  --brand-yellow: oklch(0.85 0.17 90);
+  --brand-orange: oklch(0.72 0.2 50);
   --background: oklch(1 0 0);
-  --foreground: oklch(0.129 0.042 264.695);
-  --card: oklch(1 0 0);
+  --foreground: oklch(0.15 0 0);
+  --card: oklch(0.96 0 0);
   --card-foreground: oklch(0.129 0.042 264.695);
   --popover: oklch(1 0 0);
   --popover-foreground: oklch(0.129 0.042 264.695);
-  --primary: oklch(0.208 0.042 265.755);
-  --primary-foreground: oklch(0.984 0.003 247.858);
+  --primary: oklch(0.6 0.24 29);
+  --primary-foreground: oklch(1 0 0);
   --secondary: oklch(0.968 0.007 247.896);
   --secondary-foreground: oklch(0.208 0.042 265.755);
   --muted: oklch(0.968 0.007 247.896);
-  --muted-foreground: oklch(0.554 0.046 257.417);
+  --muted-foreground: oklch(0.42 0 0);
   --accent: oklch(0.968 0.007 247.896);
   --accent-foreground: oklch(0.208 0.042 265.755);
   --destructive: oklch(0.577 0.245 27.325);
   --destructive-foreground: oklch(0.984 0.003 247.858);
-  --border: oklch(0.929 0.013 255.508);
+  --border: oklch(0.9 0 0);
   --input: oklch(0.929 0.013 255.508);
   --ring: oklch(0.704 0.04 256.788);
   --chart-1: oklch(0.646 0.222 41.116);
@@ -109,7 +119,8 @@
 }
 
 .dark {
-  color-scheme: dark;
+  --quote-bid: oklch(0.75 0.12 255);
+  --quote-ask: oklch(0.74 0.16 27);
   --background: oklch(0.129 0.042 264.695);
   --foreground: oklch(0.984 0.003 247.858);
   --card: oklch(0.208 0.042 265.755);
@@ -152,5 +163,11 @@
   body {
     background-color: var(--color-background);
     color: var(--color-foreground);
+  }
+}
+
+@media (min-width: 768px) {
+  .account-layout:has(aside.w-20) .account-content {
+    margin-left: 5rem;
   }
 }

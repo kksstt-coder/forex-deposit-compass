@@ -28,3 +28,9 @@ use the editor.
   own key and store it in Secrets.
 - **Secrets.** Lovable manages them. Do not put secret values in the repo.
 <!-- LOVABLE:END -->
+
+## Project architecture
+- Preserve the imported VW Markets routes and domain modules while retaining the target TanStack runtime and generated Cloud integration; this keeps the source experience compatible with deployment.
+- Use Lovable Cloud for profiles, roles, deposits, trades and private KYC documents; existing records require sanitized exports.
+- Assign owner administration only from a server-side verified-email lifecycle trigger, never client metadata; this prevents unverified account privilege escalation.
+- Keep app media in scoped Lovable assets pointers and the favicon in public; imported pointers from another project cannot be reused.

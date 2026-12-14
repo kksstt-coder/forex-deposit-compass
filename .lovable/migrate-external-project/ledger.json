@@ -1,0 +1,93 @@
+[
+  {
+    "capability": "code",
+    "source": "src",
+    "outcome": "preserve",
+    "status": "in_progress",
+    "next_action": "Import source and test all routes"
+  },
+  {
+    "capability": "schema",
+    "source": "drizzle SQL",
+    "outcome": "migrate",
+    "status": "in_progress",
+    "next_action": "Apply schema in Lovable Cloud"
+  },
+  {
+    "capability": "records",
+    "source": "No export supplied",
+    "outcome": "migrate",
+    "status": "pending",
+    "next_action": "Request application exports"
+  },
+  {
+    "capability": "auth identities",
+    "source": "Email/password",
+    "outcome": "migrate",
+    "status": "pending",
+    "next_action": "Request existing user export and verify first login"
+  },
+  {
+    "capability": "authorization",
+    "source": "RLS and user_roles",
+    "outcome": "preserve",
+    "status": "in_progress",
+    "next_action": "Apply policies; confirm admin email"
+  },
+  {
+    "capability": "uploaded file bytes",
+    "source": "KYC storage",
+    "outcome": "preserve",
+    "status": "pending",
+    "next_action": "Request existing KYC files if any"
+  },
+  {
+    "capability": "external providers",
+    "source": "Swissquote, Binance, Yahoo",
+    "outcome": "preserve",
+    "status": "in_progress",
+    "next_action": "Verify available feeds"
+  },
+  {
+    "capability": "public endpoints",
+    "source": "No external routes detected",
+    "outcome": "not_applicable",
+    "status": "verified",
+    "next_action": "None"
+  },
+  {
+    "capability": "callbacks",
+    "source": "auth, reset-password",
+    "outcome": "preserve",
+    "status": "in_progress",
+    "next_action": "Verify public callback screens"
+  },
+  {
+    "capability": "schedules",
+    "source": "Settlement on account actions",
+    "outcome": "preserve",
+    "status": "in_progress",
+    "next_action": "Preserve RPC settlement"
+  },
+  {
+    "capability": "secrets",
+    "source": "No user-owned keyed service detected",
+    "outcome": "not_applicable",
+    "status": "verified",
+    "next_action": "None"
+  },
+  {
+    "capability": "cutover",
+    "source": "Publish",
+    "outcome": "pending",
+    "status": "pending",
+    "next_action": "Publish after checks"
+  },
+  {
+    "capability": "verification",
+    "source": "Source tests and browser",
+    "outcome": "preserve",
+    "status": "in_progress",
+    "next_action": "Run checks"
+  }
+]
