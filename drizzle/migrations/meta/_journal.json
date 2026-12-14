@@ -8,6 +8,20 @@
       "when": 1797228654822,
       "tag": "0000_import_vw_markets",
       "breakpoints": true
+    },
+    {
+      "idx": 1,
+      "version": "7",
+      "when": 1797228882496,
+      "tag": "0001_verified_owner_admin_eligibility",
+      "breakpoints": true
+    },
+    {
+      "idx": 2,
+      "version": "7",
+      "when": 1797228953069,
+      "tag": "0002_verify_owner_admin_rules",
+      "breakpoints": true
     }
   ]
 }

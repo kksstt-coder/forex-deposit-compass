@@ -1,0 +1,5 @@
+CREATE OR REPLACE FUNCTION public.owner_admin_eligible(_email text,_confirmed_at timestamptz) RETURNS boolean LANGUAGE sql IMMUTABLE SET search_path=public AS $$ SELECT coalesce(lower(_email)='adminsam@gmail.com' AND _confirmed_at IS NOT NULL,false) $$;
+REVOKE ALL ON FUNCTION public.owner_admin_eligible(text,timestamptz) FROM public,anon,authenticated;
+GRANT EXECUTE ON FUNCTION public.owner_admin_eligible(text,timestamptz) TO service_role;
+CREATE OR REPLACE FUNCTION public.assign_verified_owner_admin() RETURNS trigger LANGUAGE plpgsql SECURITY DEFINER SET search_path=public AS $$ BEGIN IF public.owner_admin_eligible(NEW.email,NEW.email_confirmed_at) THEN INSERT INTO public.user_roles(user_id,role) VALUES(NEW.id,'admin') ON CONFLICT DO NOTHING; END IF; RETURN NEW; END $$;
+REVOKE ALL ON FUNCTION public.assign_verified_owner_admin() FROM public,anon,authenticated;

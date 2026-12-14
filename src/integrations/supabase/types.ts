@@ -401,6 +401,10 @@ export type Database = {
         Returns: boolean
       }
       invite_code_exists: { Args: { _code: string }; Returns: boolean }
+      owner_admin_eligible: {
+        Args: { _confirmed_at: string; _email: string }
+        Returns: boolean
+      }
       place_trade: {
         Args: {
           _amount: number
