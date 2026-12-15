@@ -21,7 +21,7 @@ export const Route = createFileRoute("/_authenticated/charts")({
   loader: ({ context }) => context.queryClient.prefetchQuery(chartQuery("XAUUSD", "4h")),
   head: () => ({ meta: [
     { title: "Charts — VW Markets" },
-    { name: "description", content: "Live candlestick charts, order book and trades for Forex majors, gold and silver." },
+    { name: "description", content: "Live candlestick charts for Forex majors, gold and silver." },
     { property: "og:title", content: "Charts — VW Markets" },
     { property: "og:description", content: "Follow live Forex, gold and silver candlestick charts." },
     { property: "og:type", content: "website" },
@@ -45,7 +45,6 @@ function Charts() {
   const [symbol, setSymbol] = useState("XAUUSD");
   const [interval, setInterval] = useState<Interval>("4h");
   const [tab, setTab] = useState<(typeof tabs)[number]>("Price");
-  const [bookTab, setBookTab] = useState<"Order Book" | "Trades">("Order Book");
   const [indicators, setIndicators] = useState<Indicator[]>(["VOL"]);
   const [orderSide, setOrderSide] = useState<Side | null>(null);
   const [lastSide, setLastSide] = useState<Side>("long");
@@ -59,9 +58,6 @@ function Charts() {
   const fmt = (n: number | null | undefined, digits = d) => n == null || !Number.isFinite(n) ? "--" : n.toLocaleString("en-US", { minimumFractionDigits: digits, maximumFractionDigits: digits });
   const compact = (n: number | null | undefined) => n == null ? "--" : Intl.NumberFormat("en-US", { notation: "compact", maximumFractionDigits: 2 }).format(n);
   const s = data?.stats;
-  const bidQty = data?.book.bids.reduce((a, b) => a + (b.qty ?? 0), 0) ?? 0;
-  const askQty = data?.book.asks.reduce((a, b) => a + (b.qty ?? 0), 0) ?? 0;
-  const bidPct = bidQty + askQty > 0 ? (bidQty / (bidQty + askQty)) * 100 : null;
 
   return <div className="flex min-h-screen flex-col bg-background pb-40 text-foreground md:pb-20">
     <header className="mx-auto flex h-14 w-full max-w-5xl items-center gap-2 px-2">
@@ -109,21 +105,6 @@ function Charts() {
           <div><p className="text-muted-foreground">Today</p><Pct v={s.changePct} /></div>
           {perfLabels.map((l, i) => <div key={l}><p className="text-muted-foreground">{l}</p><Pct v={data.performance[i]} /></div>)}
         </div>
-        <div className="flex gap-2 px-4 pt-2">
-          {(["Order Book", "Trades"] as const).map(t => <button key={t} onClick={() => setBookTab(t)} className={cn("rounded px-3 py-1.5 text-sm", bookTab === t ? "bg-muted font-semibold" : "text-muted-foreground")}>{t}</button>)}
-        </div>
-        {bookTab === "Order Book" ? <section className="px-4 py-3 text-xs">
-          {bidPct != null && <div className="mb-3 flex items-center gap-2 tabular-nums"><span className="text-market-up">{bidPct.toFixed(2)}%</span><div className="flex h-1.5 flex-1 gap-0.5"><div className="rounded bg-market-up" style={{ width: `${bidPct}%` }} /><div className="flex-1 rounded bg-market-down" /></div><span className="text-market-down">{(100 - bidPct).toFixed(2)}%</span></div>}
-          <div className="grid grid-cols-4 pb-1 text-muted-foreground"><span>Qty</span><span className="text-right">Bid</span><span className="pl-2">Ask</span><span className="text-right">Qty</span></div>
-          {data.book.bids.length === 0 ? <p className="py-4 text-center text-muted-foreground">No live book available.</p> :
-          data.book.bids.slice(0, 12).map((b, i) => { const a = data.book.asks[i]; return <div key={i} className="grid grid-cols-4 py-0.5 font-mono tabular-nums">
-            <span>{b.qty == null ? "--" : fmt(b.qty, 3)}</span><span className="text-right text-market-up">{fmt(b.price)}</span><span className="pl-2 text-market-down">{fmt(a?.price)}</span><span className="text-right">{a?.qty == null ? "--" : fmt(a.qty, 3)}</span></div>; })}
-          {!data.perp && instrument.group === "Forex" && <p className="pt-2 text-muted-foreground">Forex shows Swissquote best bid/ask only; market depth isn't published.</p>}
-        </section> : <section className="px-4 py-3 text-xs">
-          {data.trades.length === 0 ? <p className="py-4 text-center text-muted-foreground">Public trade prints aren't available for this instrument.</p> : <>
-          <div className="grid grid-cols-3 pb-1 text-muted-foreground"><span>Time</span><span className="text-right">Price</span><span className="text-right">Qty</span></div>
-          {data.trades.map(t => <div key={t.id} className="grid grid-cols-3 py-0.5 font-mono tabular-nums"><span>{new Date(t.time).toLocaleTimeString()}</span><span className={cn("text-right", t.side === "buy" ? "text-market-up" : "text-market-down")}>{fmt(t.price)}</span><span className="text-right">{fmt(t.qty, 3)}</span></div>)}</>}
-        </section>}
       </>}
       {tab === "Info" && <dl className="grid grid-cols-2 gap-3 p-4 text-sm">
         <dt className="text-muted-foreground">Instrument</dt><dd>{instrument.name}</dd>

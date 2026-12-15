@@ -1,6 +1,6 @@
 import { createFileRoute, useNavigate } from "@tanstack/react-router";
 import { useEffect, useRef, useState } from "react";
-import { Mail, Eye, EyeOff, Check, Globe } from "lucide-react";
+import { Mail, Eye, EyeOff, Check, Globe, LoaderCircle } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { supabase } from "@/integrations/supabase/client";
 import { checkInviteCode } from "@/lib/signup-validation";
@@ -70,7 +70,7 @@ function Index() {
   }, [mode]);
 
   return (
-    <div className="relative min-h-screen w-full bg-background">
+    <div className="relative min-h-dvh w-full bg-background">
       <img
         src={bg.url} fetchPriority="high"
         alt=""
@@ -78,8 +78,8 @@ function Index() {
         height={1088}
         className="fixed inset-0 h-full w-full object-cover"
       />
-      <div className="relative flex min-h-screen flex-col" lang={language}>
-      <header className="mx-auto grid w-full max-w-[1640px] grid-cols-[minmax(0,1fr)_auto] items-center gap-4 px-5 py-4 text-login-foreground sm:px-10 lg:px-[7%]">
+      <div className="relative flex min-h-dvh flex-col" lang={language}>
+      <header className="mx-auto grid w-full max-w-[1640px] grid-cols-[minmax(0,1fr)_auto] items-center gap-2 px-4 py-3 text-login-foreground sm:px-10 lg:px-[7%]">
         <div className="flex min-w-0 items-center gap-2">
           <BrandLogo className="h-9 w-14 shrink-0 sm:h-10 sm:w-16" />
           <span className="text-base font-bold leading-tight sm:text-lg">VW<span className="block text-xs font-normal">Markets</span></span>
@@ -89,35 +89,36 @@ function Index() {
           <SelectContent align="end"><SelectItem value="en">English</SelectItem><SelectItem value="my">မြန်မာ</SelectItem></SelectContent>
         </Select>
       </header>
-      <main className="flex flex-1 items-center justify-center px-4 pt-4 pb-10 sm:px-10 lg:justify-end lg:px-0 lg:pr-[16%]">
+      <main className="flex flex-1 items-center justify-center px-3 pt-2 pb-6 sm:px-10 sm:py-8 lg:justify-end lg:px-0 lg:pr-[16%]">
         <div
           ref={panelRef}
-          className="w-full max-w-[612px] rounded-3xl bg-card px-6 py-8 shadow-2xl sm:px-10 sm:py-12 "
+          className="min-w-0 w-full max-w-[560px] rounded-2xl bg-card px-4 py-5 shadow-2xl sm:rounded-3xl sm:px-8 sm:py-8"
         >
-          <div className="mx-auto grid h-20 w-20 place-items-center rounded-full bg-background shadow-sm sm:h-24 sm:w-24">
-            <BrandLogo className="h-12 w-14 sm:h-16 sm:w-20" />
+          <div className="mx-auto grid h-14 w-14 place-items-center rounded-full bg-background shadow-sm sm:h-20 sm:w-20">
+            <BrandLogo className="h-9 w-11 sm:h-12 sm:w-16" />
           </div>
 
           {mode === "signin" ? (
             <>
-              <h1 className="mt-6 text-center text-2xl font-bold text-foreground sm:text-3xl">
+              <h1 className="mt-4 text-center text-xl font-bold leading-snug text-foreground sm:text-2xl">
                 {t(reset ? "Reset password" : "Welcome to VW Markets")}
               </h1>
               <p className="mt-2 text-center text-sm text-muted-foreground sm:text-base">
                 {t("Please sign-in to your account and start the adventure")}
               </p>
 
-              <form className="mt-8 space-y-5" onSubmit={submit}>
+              <form className="mt-5" aria-busy={busy} onSubmit={submit}>
+                <fieldset disabled={busy} className="min-w-0 space-y-4">
                 <div>
-                  <label htmlFor="email" className="mb-3 block text-sm font-semibold text-foreground">{t("Email")}</label>
-                  <div className="flex h-16 items-center rounded-xl border border-border bg-background px-6">
+                  <label htmlFor="email" className="mb-2 block text-sm font-semibold text-foreground">{t("Email")}</label>
+                  <div className="flex h-12 items-center rounded-xl border border-border bg-background px-3 sm:h-14 sm:px-4">
                     <input id="email" name="email" required autoComplete="email" type="email" placeholder={t("Enter your email")}  className="min-w-0 flex-1 bg-transparent text-base font-medium text-foreground outline-none placeholder:text-muted-foreground" />
                     <Mail className="h-5 w-5 shrink-0 text-muted-foreground" />
                   </div>
                 </div>
                 <div hidden={reset}>
-                  <label htmlFor="password" className="mb-3 block text-sm font-semibold text-foreground">{t("Password")}</label>
-                  <div className="flex h-16 items-center rounded-xl border border-border bg-background px-6">
+                  <label htmlFor="password" className="mb-2 block text-sm font-semibold text-foreground">{t("Password")}</label>
+                  <div className="flex h-12 items-center rounded-xl border border-border bg-background px-3 sm:h-14 sm:px-4">
                     <input id="password" name="password" required={!reset} autoComplete="current-password" type={show ? "text" : "password"} placeholder={t("Enter your password")}  className="min-w-0 flex-1 bg-transparent text-base font-medium text-foreground outline-none placeholder:text-muted-foreground" />
                     <Button type="button" variant="ghost" size="icon" onClick={() => setShow(!show)} aria-label="Toggle password" className="shrink-0 text-muted-foreground">
                       {show ? <EyeOff className="h-5 w-5" /> : <Eye className="h-5 w-5" />}
@@ -127,19 +128,21 @@ function Index() {
                 <div className="flex justify-end">
                   <Button type="button" variant="link" onClick={() => { setReset(!reset); setError(""); setNotice(""); }}>{t(reset ? "Back to Sign In" : "Reset password")}</Button>
                 </div>
-                {error && <p role="alert" className="text-sm text-destructive">{error}</p>}
-                {notice && <p role="status" className="text-sm text-foreground">{notice}</p>}
-                <Button type="submit" disabled={busy} className="h-14 w-full rounded-full bg-primary text-lg font-bold text-primary-foreground shadow-lg transition hover:opacity-90 sm:h-[70px]">
-                  {t(busy ? (reset ? "Sending…" : "Signing in…") : reset ? "Send reset link" : "Sign In")}
+                {error && <p role="alert" className="break-words text-sm text-destructive">{error}</p>}
+                {notice && <p role="status" className="break-words text-sm text-foreground">{notice}</p>}
+                <Button type="submit" disabled={busy} aria-label={t(busy ? (reset ? "Sending…" : "Signing in…") : reset ? "Send reset link" : "Sign In")} className="min-h-12 w-full whitespace-normal rounded-full bg-primary px-4 py-3 text-base font-bold text-primary-foreground shadow-lg transition hover:opacity-90 sm:min-h-14">
+                  {busy && <LoaderCircle aria-hidden="true" className="size-5 shrink-0 animate-spin motion-reduce:animate-none" />}
+                  <span role={busy ? "status" : undefined}>{t(busy ? (reset ? "Sending…" : "Signing in…") : reset ? "Send reset link" : "Sign In")}</span>
                 </Button>
-                <div className="flex items-center gap-4">
+                <div className="flex items-center gap-2">
                   <span className="h-px flex-1 bg-border" />
-                  <span className="text-sm text-muted-foreground sm:text-base">{t("Don't have an account yet?")}</span>
+                  <span className="min-w-0 text-center text-xs text-muted-foreground sm:text-sm">{t("Don't have an account yet?")}</span>
                   <span className="h-px flex-1 bg-border" />
                 </div>
                 <div className="pt-2 text-center text-sm font-semibold text-foreground sm:text-base">
-                  <Button type="button" variant="link" onClick={() => setMode("create")} className="text-foreground hover:underline">{t("Create Live Account")}</Button>
+                  <Button type="button" variant="link" onClick={() => setMode("create")} className="h-auto min-h-11 max-w-full whitespace-normal text-center text-foreground hover:underline">{t("Create Live Account")}</Button>
                 </div>
+                </fieldset>
               </form>
             </>
           ) : (
@@ -188,28 +191,29 @@ function CreateAccountPanel({ onBack, language }: { onBack: () => void; language
 
   const labelCls = "mb-2 block text-xs font-semibold text-foreground";
   const inputCls =
-    "h-12 w-full rounded-lg border border-border bg-background px-4 text-sm font-medium text-foreground outline-none placeholder:text-muted-foreground";
+    "h-12 min-w-0 w-full rounded-lg border border-border bg-background px-3 text-base font-medium text-foreground outline-none placeholder:text-muted-foreground focus-visible:ring-2 focus-visible:ring-ring";
 
   return (
     <div className="mx-auto w-full max-w-[520px]">
-      <h2 className="mt-6 text-center text-2xl font-bold text-foreground">{t("Create account")}</h2>
+      <h2 className="mt-4 text-center text-xl font-bold leading-snug text-foreground sm:text-2xl">{t("Create account")}</h2>
       <p className="mt-2 text-center text-xs text-muted-foreground">
         {t("Provide your details to begin your trading journey with us.")}
       </p>
 
-      <div className="mt-8 flex items-end justify-between border-b border-border pb-3">
+      <div className="mt-5 grid grid-cols-[minmax(0,1fr)_auto] items-end gap-2 border-b border-border pb-3">
         <div>
-          <span className="text-base font-bold text-foreground">{t("Personal Details")}</span>
-          <div className="mt-2 h-[3px] w-44 rounded-full bg-primary" />
+          <span className="text-sm font-bold text-foreground sm:text-base">{t("Personal Details")}</span>
+          <div className="mt-2 h-[3px] w-full max-w-44 rounded-full bg-primary" />
         </div>
-        <span className="mb-1 flex items-center gap-1 text-xs text-muted-foreground">
+        <span className="mb-1 flex shrink-0 items-center gap-1 text-xs text-muted-foreground">
           <Check className="h-3.5 w-3.5" />
           {t("Step: 1 / 2")}
         </span>
       </div>
 
-      <form className="mt-6 space-y-4" onSubmit={signup}>
-        <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
+      <form className="mt-4" aria-busy={busy} onSubmit={signup}>
+        <fieldset disabled={busy} className="min-w-0 space-y-3">
+        <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
           <div>
             <label htmlFor="firstName" className={labelCls}>{t("First Name")}</label>
             <input id="firstName" name="firstName" required className={inputCls} placeholder={t("Enter your first name")}  />
@@ -288,20 +292,23 @@ function CreateAccountPanel({ onBack, language }: { onBack: () => void; language
           <input id="invite" name="invite" inputMode="numeric" maxLength={6} className={inputCls} placeholder={t("Enter your 6-digit invite code")}  />
         </div>
 
-        {error && <p role="alert" className="text-sm text-destructive">{error}</p>}
-        {notice && <p role="status" className="text-sm text-foreground">{notice}</p>}
+        {error && <p role="alert" className="break-words text-sm text-destructive">{error}</p>}
+        {notice && <p role="status" className="break-words text-sm text-foreground">{notice}</p>}
         <Button
           disabled={busy}
+          aria-label={t(busy ? "Creating account…" : "Continue")}
           type="submit"
-          className="h-12 w-full rounded-full bg-primary text-sm font-bold text-primary-foreground shadow-lg transition hover:opacity-90"
+          className="min-h-12 w-full whitespace-normal rounded-full bg-primary px-4 py-3 text-sm font-bold text-primary-foreground shadow-lg transition hover:opacity-90"
         >
-          {t(busy ? "Creating account…" : "Continue")}
+          {busy && <LoaderCircle aria-hidden="true" className="size-5 shrink-0 animate-spin motion-reduce:animate-none" />}
+          <span role={busy ? "status" : undefined}>{t(busy ? "Creating account…" : "Continue")}</span>
         </Button>
+        </fieldset>
       </form>
 
       <p className="mt-5 text-center text-xs text-muted-foreground">
         {t("Already a customer?")}{" "}
-        <Button type="button" variant="link" onClick={onBack} className="font-semibold text-primary underline">
+        <Button type="button" variant="link" disabled={busy} onClick={onBack} className="h-auto min-h-11 max-w-full whitespace-normal text-center font-semibold text-primary underline">
           {t("Sign in to your account")}
         </Button>
       </p>
