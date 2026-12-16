@@ -35,3 +35,4 @@ use the editor.
 - Assign owner administration only from a server-side verified-email lifecycle trigger, never client metadata; this prevents unverified account privilege escalation.
 - Keep app media in scoped Lovable assets pointers and the favicon in public; imported pointers from another project cannot be reused.
 - The Market list uses small scoped WebP instrument assets with reserved dimensions; keep unavailable daily changes explicitly unavailable rather than synthesizing percentages.
+- Retry module-loading errors with a full document reload, while retaining router retries for other errors; rejected dynamic imports remain cached within a page.

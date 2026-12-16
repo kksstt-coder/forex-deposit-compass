@@ -1,3 +1,8 @@
+export function isModuleLoadError(error: unknown): boolean {
+  const message = error instanceof Error ? error.message : typeof error === "string" ? error : "";
+  return /importing a module script failed|failed to fetch dynamically imported module|error loading dynamically imported module|loading chunk .+ failed|unable to preload css/i.test(message);
+}
+
 export function renderErrorPage(): string {
   return `<!doctype html>
 <html lang="en">
