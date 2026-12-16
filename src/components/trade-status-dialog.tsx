@@ -62,7 +62,7 @@ export function TradeStatusDialog({ tradeId, entryPrice, latestPrice, digits, on
           <div className={settled ? "border-r border-border pr-3" : "border-l border-border pl-3"}><dt className="text-xs text-muted-foreground sm:text-sm">Direction</dt><dd className={cn("mt-1 flex items-center gap-1 text-lg font-bold", isLong ? "text-market-up" : "text-market-down")}><Direction className="size-5" />{isLong ? "Long" : "Short"}</dd></div>
           {settled && <div className="px-3"><dt className="text-xs text-muted-foreground sm:text-sm">Entry reference price</dt><dd className="mt-1 text-lg font-bold tabular-nums">{priceText(entryPrice)}</dd></div>}
         </dl>
-        <p className="text-center text-[11px] leading-4 text-muted-foreground">Admin-managed result, not determined by market prices.</p>
+        <p className="text-center text-[11px] leading-4 text-muted-foreground">Results are set by the administrator, not market movements.</p>
         {settled && <Button className="mt-4 h-12 w-full rounded-2xl bg-anniversary text-base font-semibold text-foreground hover:bg-anniversary/90" onClick={onClose}>Done</Button>}
       </>}
     </DialogContent>
