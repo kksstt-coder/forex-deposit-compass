@@ -34,3 +34,4 @@ use the editor.
 - Use Lovable Cloud for profiles, roles, deposits, trades and private KYC documents; existing records require sanitized exports.
 - Assign owner administration only from a server-side verified-email lifecycle trigger, never client metadata; this prevents unverified account privilege escalation.
 - Keep app media in scoped Lovable assets pointers and the favicon in public; imported pointers from another project cannot be reused.
+- The Market list uses small scoped WebP instrument assets with reserved dimensions; keep unavailable daily changes explicitly unavailable rather than synthesizing percentages.
