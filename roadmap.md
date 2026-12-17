@@ -8,3 +8,7 @@
 ## Market appearance
 - Completed: reference-style Market list with compressed symbol images.
 - Verified: desktop and mobile categories, search, quote details and image loading.
+
+## Wallet access
+- In progress: replace email sign-in/sign-up on the landing page with imToken TRON wallet connect (signed challenge, automatic account, remembered session).
+- In progress: separate private admin sign-in page for adminsam@gmail.com with email and password.

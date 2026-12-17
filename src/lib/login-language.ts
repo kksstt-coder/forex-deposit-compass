@@ -1,6 +1,21 @@
 export type LoginLanguage = "en" | "my";
 
 const myanmar: Record<string, string> = {
+  "Connect": "ချိတ်ဆက်ရန်",
+  "Wallet": "Wallet",
+  "Connect your TRON wallet to access VW Markets.": "VW Markets သို့ ဝင်ရန် သင့် TRON wallet ကို ချိတ်ဆက်ပါ။",
+  "TRON Network": "TRON ကွန်ရက်",
+  "Recommended": "အကြံပြုထားသည်",
+  "Connect imToken Wallet": "imToken Wallet ချိတ်ဆက်ရန်",
+  "Connecting…": "ချိတ်ဆက်နေသည်…",
+  "Confirm in your wallet…": "သင့် wallet တွင် အတည်ပြုပါ…",
+  "Opening your account…": "သင့်အကောင့်ကို ဖွင့်နေသည်…",
+  "Secure Connection via imToken DApp Browser": "imToken DApp Browser မှ လုံခြုံစွာ ချိတ်ဆက်သည်",
+  "Powered by TRON Mainnet": "TRON Mainnet ဖြင့် လုပ်ဆောင်သည်",
+  "Open this page in the imToken app to connect your wallet.": "Wallet ချိတ်ဆက်ရန် ဤစာမျက်နှာကို imToken app ထဲတွင် ဖွင့်ပါ။",
+  "Open in imToken": "imToken တွင် ဖွင့်ရန်",
+  "Your account is created automatically the first time you connect.": "ပထမဆုံး ချိတ်ဆက်သည့်အခါ သင့်အကောင့်ကို အလိုအလျောက် ဖန်တီးပေးပါမည်။",
+  "Unable to connect your wallet. Please try again.": "Wallet ချိတ်ဆက်၍ မရပါ။ ထပ်မံကြိုးစားပါ။",
   "Welcome to VW Markets": "VW Markets မှ ကြိုဆိုပါတယ်",
   "Please sign-in to your account and start the adventure": "သင့်အကောင့်သို့ ဝင်ရောက်ပါ",
   "Email": "အီးမေးလ်",

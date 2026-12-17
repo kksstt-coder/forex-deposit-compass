@@ -120,6 +120,7 @@ export type Database = {
           middle_name: string | null
           phone: string | null
           referred_by: string | null
+          wallet_address: string | null
         }
         ComputedFields: never
         Insert: {
@@ -134,6 +135,7 @@ export type Database = {
           middle_name?: string | null
           phone?: string | null
           referred_by?: string | null
+          wallet_address?: string | null
         }
         Update: {
           balance?: number
@@ -147,6 +149,7 @@ export type Database = {
           middle_name?: string | null
           phone?: string | null
           referred_by?: string | null
+          wallet_address?: string | null
         }
         Relationships: [
           {
@@ -348,6 +351,31 @@ export type Database = {
           id?: string
           role?: Database["public"]["Enums"]["app_role"]
           user_id?: string
+        }
+        Relationships: []
+      }
+      wallet_login_challenges: {
+        Row: {
+          address: string
+          created_at: string
+          expires_at: string
+          message: string
+          nonce: string
+        }
+        ComputedFields: never
+        Insert: {
+          address: string
+          created_at?: string
+          expires_at: string
+          message: string
+          nonce?: string
+        }
+        Update: {
+          address?: string
+          created_at?: string
+          expires_at?: string
+          message?: string
+          nonce?: string
         }
         Relationships: []
       }

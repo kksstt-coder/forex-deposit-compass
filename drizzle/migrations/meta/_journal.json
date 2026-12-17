@@ -22,6 +22,13 @@
       "when": 1797228953069,
       "tag": "0002_verify_owner_admin_rules",
       "breakpoints": true
+    },
+    {
+      "idx": 3,
+      "version": "7",
+      "when": 1797494007448,
+      "tag": "0003_tron_wallet_login",
+      "breakpoints": true
     }
   ]
 }

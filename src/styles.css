@@ -29,6 +29,14 @@
   --color-account-background: var(--account-background);
   --color-banner-overlay: var(--banner-overlay);
   --color-anniversary: var(--brand-yellow);
+  --color-brand-orange: var(--brand-orange);
+  --color-wallet-surface: var(--wallet-surface);
+  --color-wallet-panel: var(--wallet-panel);
+  --color-wallet-tile: var(--wallet-tile);
+  --color-wallet-line: var(--wallet-line);
+  --color-wallet-ink: var(--wallet-ink);
+  --color-imtoken: var(--imtoken);
+  --shadow-wallet-glow: var(--shadow-wallet-glow);
   --radius-sm: calc(var(--radius) - 4px);
   --radius-md: calc(var(--radius) - 2px);
   --radius-lg: var(--radius);
@@ -84,6 +92,13 @@
   --radius: 0.625rem;
   --brand-yellow: oklch(0.85 0.17 90);
   --brand-orange: oklch(0.72 0.2 50);
+  --wallet-surface: oklch(0.13 0.02 30 / 78%);
+  --wallet-panel: oklch(0.17 0.025 30 / 86%);
+  --wallet-tile: oklch(0.24 0.03 30 / 80%);
+  --wallet-line: oklch(0.85 0.17 90 / 40%);
+  --wallet-ink: oklch(0.18 0.03 50);
+  --imtoken: oklch(0.6 0.19 250);
+  --shadow-wallet-glow: 0 0 40px oklch(0.8 0.18 70 / 45%);
   --background: oklch(1 0 0);
   --foreground: oklch(0.15 0 0);
   --card: oklch(0.96 0 0);
